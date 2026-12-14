@@ -192,9 +192,9 @@ let usuarios = [
   },
 ];
 
-// Funcao pro Inicio
 
-function inicio() {
+
+function inicio() { // Funcao pro Inicio
 
   console.log("Bem Vindo Ao Acervo De livros Da Biblioteca");
   console.log("Digite: 1.Ver os livros Por categoria ")
@@ -224,8 +224,8 @@ function inicio() {
 
 }
 
-//Funcao pra pegar uma categoria e retornar os livros dessa categoria que ainda tenha ao menos 1 copia
-function receberCategoria(livros) {
+
+function receberCategoria(livros) {//Funcao pra pegar uma categoria e retornar os livros dessa categoria que ainda tenha ao menos 1 copia
   console.log("Digite a categoria do livro:");
   let categoriaDigitada = prompt("=> ").toLowerCase(); // toLowerCase é pra deixar tudo em minusculo
 
@@ -237,7 +237,7 @@ function receberCategoria(livros) {
 
   if (livrosEncontrados.length === 0) {
     //  length serve pra ver se tem algo dentro do array ou n
-    console.clear
+    console.clear()
     console.log("Não Achamos nenhum Livro nessa Categoria: ");
     console.log("Voce ira voltar ao inicio");
     console.log();
@@ -256,9 +256,9 @@ emprestimo(livros)
 inicio()
     }
     else{
-      console.clear
+      console.clear()
       console.log("Nao Encontrado. Voce sera redirecionado")
-      inicio()
+      return inicio()
     }
 
   }
@@ -297,6 +297,21 @@ if(!UsuarioEncontrado){
 
 console.log("Usuario Encontrado: ",UsuarioEncontrado.nome) 
 console.log("Status da conta: ",UsuarioEncontrado.status)
+
+if(UsuarioEncontrado.status ==="ativo"){
+  console.log("O livro: ",LivrosDisponivel[numero]," foi emprestado.")
+  console.log("Agredecemos a preferencia ",usuario)
+  
+  
+
+  let UpdateUsuario  = {...UsuarioEncontrado,livrosEmprestados: [LivrosDisponivel[numero]]}
+
+  usuarios = usuarios.filter((user) => user !== UsuarioEncontrado);      //atualiza o array cm todos menos o do usuario 
+
+  usuarios.push(UpdateUsuario)
+  
+  console.log(usuarios)
+}
 
 if(UsuarioEncontrado.status ==="bloqueado"){
   console.log("Não é permitido Fazer Empréstimo com Contas Bloqueadas")
