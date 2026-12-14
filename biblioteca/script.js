@@ -1,0 +1,309 @@
+// Proposta: Gerenciador de Biblioteca Comunitária
+// Sistema simples para controlar o acervo de livros e os empréstimos de leitores
+
+const prompt = require("prompt-sync")(); // biblioteca pra usar o prompt
+
+let livros = [
+  {
+    id: 1,
+    titulo: "Jurassic Park",
+    autor: "Michael Crichton",
+    categoria: "ficção",
+    copias: 2,
+  },
+  {
+    id: 2,
+    titulo: "O mundo Perdido",
+    autor: "Michael Crichton",
+    categoria: "ficção",
+    copias: 4,
+  },
+  {
+    id: 3,
+    titulo: "Sapiens",
+    autor: "Yuval Noah Harari",
+    categoria: "historia",
+    copias: 0,
+  },
+  {
+    id: 4,
+    titulo: "1984",
+    autor: "George Orwell",
+    categoria: "ficcao",
+    copias: 4,
+  },
+  {
+    id: 5,
+    titulo: "Entendendo Algoritmos",
+    autor: "Aditya Bhargava",
+    categoria: "tecnologia",
+    copias: 1,
+  },
+  {
+    id: 6,
+    titulo: "Dom Casmurro",
+    autor: "Machado De Assis",
+    categoria: "romance",
+    copias: 1,
+  },
+  {
+    id: 7,
+    titulo: "O Senhor dos Anéis: A Sociedade do Anel",
+    autor: "J. R. R. Tolkien",
+    categoria: "fantasia",
+    copias: 6,
+  },
+  {
+    id: 8,
+    titulo: "O Iluminado",
+    autor: "Stephen King",
+    categoria: "Terror",
+    copias: 4,
+  },
+  {
+    id: 9,
+    titulo: "Cem Anos de Solidão",
+    autor: "Gabriel García Márquez",
+    categoria: "Realismo Mágico",
+    copias: 9,
+  },
+  {
+    id: 10,
+    titulo: "Sapiens: Uma Breve História da Humanidade",
+    autor: "Yuval Noah Harari",
+    categoria: "Não Ficção / História",
+    copias: 12,
+  },
+  {
+    id: 11,
+    titulo: "O Diário de Anne Frank",
+    autor: "Anne Frank",
+    categoria: "Biografia / Memórias",
+    copias: 7,
+  },
+  {
+    id: 12,
+    titulo: "Hábitos Atômicos",
+    autor: "James Clear",
+    categoria: "Desenvolvimento Pessoal",
+    copias: 15,
+  },
+  {
+    id: 13,
+    titulo: "A Hora da Estrela",
+    autor: "Clarice Lispector",
+    categoria: "Romance Modernista",
+    copias: 0,
+  },
+  {
+    id: 14,
+    titulo: "O Código Da Vinci",
+    autor: "Dan Brown",
+    categoria: "Mistério / Aventura",
+    copias: 8,
+  },
+  {
+    id: 15,
+    titulo: "O Pequeno Príncipe",
+    autor: "Antoine de Saint-Exupéry",
+    categoria: "Fábula / Infantojuvenil",
+    copias: 11,
+  },
+];
+
+let usuarios = [
+  {
+    matricula: "2534",
+    nome: "Leticia Silva",
+    status: "ativo",
+    livrosEmprestados: [],
+  },
+  {
+    matricula: "7357",
+    nome: "Ana Clara dos Santos",
+    status: "bloqueado",
+    livrosEmprestados: [],
+  },
+  {
+    matricula: "9347",
+    nome: "José Carlos Junior",
+    status: "ativo",
+    livrosEmprestados: [],
+  },
+  {
+    matricula: "1042",
+    nome: "Mariana Oliveira",
+    status: "ativo",
+    livrosEmprestados: [],
+  },
+  {
+    matricula: "3891",
+    nome: "Lucas Mendes",
+    status: "ativo",
+    livrosEmprestados: [],
+  },
+  {
+    matricula: "4512",
+    nome: "Beatriz Costa",
+    status: "bloqueado",
+    livrosEmprestados: [],
+  },
+  {
+    matricula: "5678",
+    nome: "Gabriel Almeida",
+    status: "ativo",
+    livrosEmprestados: [],
+  },
+  {
+    matricula: "6129",
+    nome: "Fernanda Lima",
+    status: "ativo",
+    livrosEmprestados: [],
+  },
+  {
+    matricula: "7890",
+    nome: "Rafael Souza",
+    status: "bloqueado",
+    livrosEmprestados: [],
+  },
+  {
+    matricula: "8234",
+    nome: "Camila Pereira",
+    status: "ativo",
+    livrosEmprestados: [],
+  },
+  {
+    matricula: "8901",
+    nome: "Thiago Rodrigues",
+    status: "ativo",
+    livrosEmprestados: [],
+  },
+  {
+    matricula: "9456",
+    nome: "Juliana Martins",
+    status: "bloqueado",
+    livrosEmprestados: [],
+  },
+  {
+    matricula: "9912",
+    nome: "Pedro Henrique Rocha",
+    status: "ativo",
+    livrosEmprestados: [],
+  },
+];
+
+// Funcao pro Inicio
+
+function inicio() {
+
+  console.log("Bem Vindo Ao Acervo De livros Da Biblioteca");
+  console.log("Digite: 1.Ver os livros Por categoria ")
+  console.log("2.Emprestimo de livros")
+  console.log("3.Cadastro De Usuario")
+  console.log("4.Doação de Livros pra biblioteca")
+  let opcao = Number(prompt("=>"))
+
+    if(opcao ===1){
+      receberCategoria(livros)
+    }
+    else if(opcao ===2){
+
+      emprestimo(livros)
+
+    }
+    else if(opcao ===3){
+      cadastrarUsuario(usuarios)
+    }
+    else if(opcao===4){
+      doacao()
+    }
+    else {
+      console.log("Opção digitada não encontrada ")
+      inicio()
+    }
+
+}
+
+//Funcao pra pegar uma categoria e retornar os livros dessa categoria que ainda tenha ao menos 1 copia
+function receberCategoria(livros) {
+  console.log("Digite a categoria do livro:");
+  let categoriaDigitada = prompt("=> ").toLowerCase(); // toLowerCase é pra deixar tudo em minusculo
+
+  //usa o filter pra pegar todos q tenham o requisito
+
+  let livrosEncontrados = livros.filter(
+    (livro) => livro.categoria === categoriaDigitada && livro.copias > 0,
+  );
+
+  if (livrosEncontrados.length === 0) {
+    //  length serve pra ver se tem algo dentro do array ou n
+    console.clear
+    console.log("Não Achamos nenhum Livro nessa Categoria: ");
+    console.log("Voce ira voltar ao inicio");
+    console.log();
+    inicio();
+  } else {
+    console.log("Os livros encontrados foram: ");
+    console.log(livrosEncontrados);
+    console.log("Caso queira Emprestimo de Livro Digite: EMPRESTIMO ")
+    console.log("Voltar ao Inicio, digite INICIO")
+    let option = prompt("=>").toLowerCase()
+
+    if(option ==="emprestimo"){
+emprestimo(livros)
+    }
+    else if(option ==="inicio"){
+inicio()
+    }
+    else{
+      console.clear
+      console.log("Nao Encontrado. Voce sera redirecionado")
+      inicio()
+    }
+
+  }
+}
+
+function emprestimo(livros){
+console.clear()
+  console.log("Emprestimo de Livros")
+  console.log("Temos esses livros no nosso Acervo:")
+
+  let NomesLivro = livros.filter((livro)=> livro.copias!==0)  // pega no filtro todos q tenham copia disponivel
+  
+  let LivrosDisponivel = NomesLivro.map((nome)=> nome.titulo) // o map percorre todos os livros e retorna o titulo deles
+
+  for(let i=0;i<LivrosDisponivel.length;i++){ //laco repeticao
+    console.log(i,"=>",LivrosDisponivel[i])
+
+  }
+
+  console.log("")
+  console.log("Digite o Id do Livro que Deseja")
+  let numero = Number(prompt("=>")) 
+
+  console.log("----",LivrosDisponivel[numero],"----")
+console.log("")
+console.log("Digite o seu nome de usuario")
+let usuario = prompt("=>").toLowerCase()
+
+let UsuarioEncontrado = usuarios.find((user)=> user.nome.toLowerCase()===usuario)
+
+if(!UsuarioEncontrado){
+  console.clear()
+  console.log("Usuario Nao Encontrado")
+  return inicio()
+}
+
+console.log("Usuario Encontrado: ",UsuarioEncontrado.nome) 
+console.log("Status da conta: ",UsuarioEncontrado.status)
+
+if(UsuarioEncontrado.status ==="bloqueado"){
+  console.log("Não é permitido Fazer Empréstimo com Contas Bloqueadas")
+  return inicio()
+}
+
+}
+
+
+inicio() // vai chamar a opcao de inicio

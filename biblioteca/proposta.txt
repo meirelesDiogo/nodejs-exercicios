@@ -1,0 +1,30 @@
+
+Proposta: Gerenciador de Biblioteca Comunitária
+
+Crie a lógica de um sistema simples para controlar o acervo de livros e os empréstimos de leitores. Você mesmo deve definir os nomes das variáveis, a estrutura dos objetos e a assinatura das funções.
+
+1. Modelagem de Dados (Variáveis, Objetos e Arrays)
+
+• Acervo: Crie uma lista contendo pelo menos 5 livros. Cada livro deve guardar informações como identificador único, título, autor, categoria (ex: ficção, tecnologia, história) e quantidade de cópias disponíveis no momento.
+• Leitores: Crie uma lista de usuários cadastrados. Cada usuário precisa ter nome, matrícula (ou ID), status de conta (ativa ou bloqueada) e uma lista interna que vai armazenar os livros que estão atualmente com ele.
+
+2. Regras de Negócio (Funções a desenvolver)
+
+• Busca e Filtro: Crie uma função que receba uma categoria e retorne apenas os livros daquela categoria que ainda tenham pelo menos 1 cópia disponível para empréstimo.
+• Realizar Empréstimo: Crie uma função que receba o identificador do usuário e o identificador do livro. Antes de concluir, ela deve validar:
+	1. Se o usuário e o livro existem.
+	2. Se a conta do usuário está ativa.
+	3. Se o usuário ainda não atingiu o limite máximo de 3 livros emprestados simultaneamente.
+	4. Se há cópias disponíveis daquele livro no acervo.
+
+	• Se passar em tudo: diminua 1 unidade da quantidade disponível do livro e registre o empréstimo na lista do usuário (guardando também o título ou ID do livro). Caso contrário, exiba uma mensagem explicando o motivo da recusa.
+• Devolução de Livro: Crie uma função que receba o identificador do usuário e do livro, remova o livro da lista de empréstimos ativos daquele usuário e devolva 1 unidade ao estoque do acervo.
+• Relatório Geral: Crie uma função que percorra os dados e retorne um resumo consolidado contendo: o total de exemplares físicos disponíveis na biblioteca no momento, quantos livros estão emprestados no total e o nome dos usuários que possuem algum livro pendente.
+
+3. Cenário de Teste (Validação)
+
+Ao final do seu arquivo, simule a execução do sistema testando:
+• Dois empréstimos bem-sucedidos para um usuário ativo.
+• Uma tentativa de empréstimo para um usuário bloqueado.
+• Uma tentativa de pegar um livro com estoque zerado.
+• Uma devolução seguida da impressão do relatório geral atualizado.
