@@ -264,7 +264,7 @@ inicio()
   }
 }
 
-function emprestimo(livros){
+function emprestimo(livros){   // Funcao pra emprestimo de livros
 console.clear()
   console.log("Emprestimo de Livros")
   console.log("Temos esses livros no nosso Acervo:")
@@ -306,8 +306,6 @@ if(UsuarioEncontrado.status ==="ativo"){
   console.log("")
   console.log("")
   
-  
-
   let UpdateUsuario  = {...UsuarioEncontrado,livrosEmprestados: [LivrosDisponivel[numero]]}
 
   usuarios = usuarios.filter((user) => user !== UsuarioEncontrado);      //atualiza o array cm todos menos o do usuario 
@@ -340,5 +338,31 @@ function cadastrarUsuario(usuarios){           // Funcao pra cadastrar um usuari
   console.log("")
   console.log("")
   return inicio()
+}
+
+function doacao(){      // Funcao pra doacao de livros pra biblioteca
+console.clear()
+console.log("")
+
+  console.log("Doação De livros ")
+  let nomeLivro = prompt("Digite o nome do Livro: ")
+  let qtd = prompt("Digite quantas unidades desse livro irá doar: ")
+  if(qtd === Number(0)){
+    console.log("Não dá para Doar 0 Copias")
+    return inicio()
+  }
+  let autor= prompt("Digite o autor desse livro: ")
+  let categoria = prompt("Digite a categoria desse livro: ")
+  
+  let idLivros = livros.map((livro)=> livro.id)
+  let maiorId = Math.max(...idLivros);      // Pega o array de id e pega o maior
+  let IdFinal = Number(maiorId+1)
+
+  let ModeloLivro = {id:IdFinal,titulo: nomeLivro,autor:autor,categoria:categoria,copias:qtd}
+
+  livros.push(ModeloLivro)
+  console.log("Seu livro foi doado")
+  return inicio()
+
 }
 inicio() // vai chamar a opcao de inicio
