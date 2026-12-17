@@ -113,79 +113,79 @@ let livros = [
 
 let usuarios = [
   {
-    matricula: "2534",
+    matricula: 2534,
     nome: "Leticia Silva",
     status: "ativo",
     livrosEmprestados: [],
   },
   {
-    matricula: "7357",
+    matricula: 7357,
     nome: "Ana Clara dos Santos",
     status: "bloqueado",
     livrosEmprestados: [],
   },
   {
-    matricula: "9347",
+    matricula: 9347,
     nome: "José Carlos Junior",
     status: "ativo",
     livrosEmprestados: [],
   },
   {
-    matricula: "1042",
+    matricula: 1042,
     nome: "Mariana Oliveira",
     status: "ativo",
     livrosEmprestados: [],
   },
   {
-    matricula: "3891",
+    matricula: 3891,
     nome: "Lucas Mendes",
     status: "ativo",
     livrosEmprestados: [],
   },
   {
-    matricula: "4512",
+    matricula: 4512,
     nome: "Beatriz Costa",
     status: "bloqueado",
     livrosEmprestados: [],
   },
   {
-    matricula: "5678",
+    matricula: 5678,
     nome: "Gabriel Almeida",
     status: "ativo",
     livrosEmprestados: [],
   },
   {
-    matricula: "6129",
+    matricula: 6129,
     nome: "Fernanda Lima",
     status: "ativo",
     livrosEmprestados: [],
   },
   {
-    matricula: "7890",
+    matricula: 7890,
     nome: "Rafael Souza",
     status: "bloqueado",
     livrosEmprestados: [],
   },
   {
-    matricula: "8234",
+    matricula: 8234,
     nome: "Camila Pereira",
     status: "ativo",
     livrosEmprestados: [],
   },
   {
-    matricula: "8901",
+    matricula: 8901,
     nome: "Thiago Rodrigues",
     status: "ativo",
     livrosEmprestados: [],
   },
   {
-    matricula: "9456",
+    matricula: 9456,
     nome: "Juliana Martins",
     status: "bloqueado",
     livrosEmprestados: [],
   },
   {
-    matricula: "9912",
+    matricula: 9912,
     nome: "Pedro Henrique Rocha",
     status: "ativo",
     livrosEmprestados: [],
@@ -310,15 +310,28 @@ if(UsuarioEncontrado.status ==="ativo"){
 
   usuarios.push(UpdateUsuario)
   
-  console.log(usuarios)
 }
 
-if(UsuarioEncontrado.status ==="bloqueado"){
+if(UsuarioEncontrado.status ==="bloqueado"){  // verifica se o usuario ta bloqueado
   console.log("Não é permitido Fazer Empréstimo com Contas Bloqueadas")
   return inicio()
 }
 
 }
 
+function cadastrarUsuario(usuarios){
+  let nomeUsuario = prompt("Digite seu nome: ")
 
+  const matricula = Math.floor(1000 + Math.random() * 9000);  // Gera um Numero aleatorio de 4 digitos
+  console.log(matricula)
+
+  let ModeloUsuario = {matricula: Number(matricula),nome: nomeUsuario,status:"ativo",LivrosEmprestados:[]}  // cria um modelo pro usuario se encaixar no array
+  
+  usuarios.push(ModeloUsuario)      //manda pro array usuarios                 
+
+
+  console.log("Usuario Cadastrado com Sucesso ")
+  console.log("Você sera redirecionado ao inicio...")
+  return inicio()
+}
 inicio() // vai chamar a opcao de inicio
