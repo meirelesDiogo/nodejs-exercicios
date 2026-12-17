@@ -292,15 +292,19 @@ let UsuarioEncontrado = usuarios.find((user)=> user.nome.toLowerCase()===usuario
 if(!UsuarioEncontrado){
   console.clear()
   console.log("Usuario Nao Encontrado")
+  console.log("")
   return inicio()
 }
 
-console.log("Usuario Encontrado: ",UsuarioEncontrado.nome) 
+let Nomee= UsuarioEncontrado.nome.charAt(0).toUpperCase() + UsuarioEncontrado.nome.slice(1)
+console.log("Usuario Encontrado: ",Nomee) 
 console.log("Status da conta: ",UsuarioEncontrado.status)
 
 if(UsuarioEncontrado.status ==="ativo"){
   console.log("O livro: ",LivrosDisponivel[numero]," foi emprestado.")
-  console.log("Agredecemos a preferencia ",usuario)
+  console.log("Agredecemos a preferencia...")
+  console.log("")
+  console.log("")
   
   
 
