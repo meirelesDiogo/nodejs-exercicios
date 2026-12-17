@@ -319,19 +319,22 @@ if(UsuarioEncontrado.status ==="bloqueado"){  // verifica se o usuario ta bloque
 
 }
 
-function cadastrarUsuario(usuarios){
+function cadastrarUsuario(usuarios){           // Funcao pra cadastrar um usuario
   let nomeUsuario = prompt("Digite seu nome: ")
+  nomeUsuario.charAt(0).toUpperCase() + nomeUsuario.slice(1)     // Isso deixa a primeira Letra Maiuscula
 
   const matricula = Math.floor(1000 + Math.random() * 9000);  // Gera um Numero aleatorio de 4 digitos
   console.log(matricula)
 
-  let ModeloUsuario = {matricula: Number(matricula),nome: nomeUsuario,status:"ativo",LivrosEmprestados:[]}  // cria um modelo pro usuario se encaixar no array
+  let ModeloUsuario = {matricula: Number(matricula),nome: toLowerCase(nomeUsuario),status:"ativo",LivrosEmprestados:[]}  // cria um modelo pro usuario se encaixar no array
   
   usuarios.push(ModeloUsuario)      //manda pro array usuarios                 
 
 
   console.log("Usuario Cadastrado com Sucesso ")
   console.log("Você sera redirecionado ao inicio...")
+  console.log("")
+  console.log("")
   return inicio()
 }
 inicio() // vai chamar a opcao de inicio
