@@ -1,0 +1,62 @@
+====================================================================
+PROJETO: BUSCADOR E SALVA-ENDEREÇOS EM LOTE (Node.js Nativo)
+====================================================================
+
+OBJETIVO:
+Criar um script em Node.js (sem instalar dependências externas) que
+consulta uma lista de CEPs em paralelo na API do ViaCEP, separa os
+resultados válidos das falhas e salva tudo em arquivos locais.
+
+REQUISITOS TÉCNICOS:
+- Usar módulos nativos: `fetch` e `node:fs/promises`.
+- Usar `Promise.all` combinado com `async/await` e `try/catch`.
+- Salvar o arquivo com extensão `.mjs` (ex: `buscador-cep.mjs`) para
+  usar `import` e `await` no nível raiz.
+
+--------------------------------------------------------------------
+ETAPAS DE IMPLEMENTAÇÃO
+--------------------------------------------------------------------
+
+1. IMPORTAÇÃO
+   - Importar `fs` de `'node:fs/promises'`.
+
+2. FUNÇÃO `async function consultarCep(cep)`
+   - Fazer requisição GET para: https://viacep.com.br/ws/${cep}/json/
+   - Validar resposta HTTP (`!resposta.ok`):
+     -> Lançar erro: `CEP ${cep}: formato inválido (HTTP ${resposta.status})`
+   - Converter resposta para JSON (`await resposta.json()`).
+   - Validar se o CEP existe (`dados.erro === true`):
+     -> Lançar erro: `CEP ${cep}: não encontrado na base`
+   - Retornar objeto formatado:
+     {
+       cep: dados.cep,
+       rua: dados.logradouro,
+       bairro: dados.bairro,
+       cidade: dados.localidade,
+       uf: dados.uf
+     }
+
+3. FUNÇÃO `async function processarLote(listaDeCeps)`
+   - Criar dois arrays vazios: `validos` e `erros`.
+   - Percorrer `listaDeCeps` com `.map()` usando uma função `async`
+     com `try/catch` interno para cada CEP:
+     -> Se `consultarCep(cep)` der certo: adicionar objeto em `validos`.
+     -> Se der erro (`catch`): adicionar `error.message` em `erros`.
+   - Aguardar todas as consultas terminarem usando `await Promise.all(...)`.
+
+4. GRAVAÇÃO DE ARQUIVOS (com `try/catch`)
+   - Salvar `validos` no arquivo `enderecos.json` (formatado com 2 espaços).
+   - Se `erros.length > 0`, salvar `erros` no arquivo `erros.log` (1 por linha).
+   - Exibir no terminal um resumo: quantos foram salvos e quantos falharam.
+
+--------------------------------------------------------------------
+DADOS DE TESTE
+--------------------------------------------------------------------
+const cepsParaBuscar = [
+  '30140071', // Válido (Belo Horizonte)
+  '01001000', // Válido (São Paulo)
+  '99999999', // Inexistente (cai no dados.erro)
+  '123',      // Formato inválido (cai no !resposta.ok)
+  '20040002'  // Válido (Rio de Janeiro)
+];
+====================================================================
