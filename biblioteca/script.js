@@ -344,9 +344,14 @@ function cadastrarUsuario(usuarios){           // Funcao pra cadastrar um usuari
   nomeUsuario.charAt(0).toUpperCase() + nomeUsuario.slice(1)     // Isso deixa a primeira Letra Maiuscula
 
   const matricula = Math.floor(1000 + Math.random() * 9000);  // Gera um Numero aleatorio de 4 digitos
-  console.log(matricula)
 
-  let ModeloUsuario = {matricula: Number(matricula),nome: toLowerCase(nomeUsuario),status:"ativo",LivrosEmprestados:[]}  // cria um modelo pro usuario se encaixar no array
+  if(nomeUsuario ===""){
+    console.log("Nome vazio")
+    return inicio()
+  }
+
+
+  let ModeloUsuario = {matricula: Number(matricula),nome: nomeUsuario.toLowerCase(),status:"ativo",livrosEmprestados:[]}  // cria um modelo pro usuario se encaixar no array
   
   usuarios.push(ModeloUsuario)      //manda pro array usuarios                 
 
