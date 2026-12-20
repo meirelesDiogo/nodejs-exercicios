@@ -313,6 +313,14 @@ if(UsuarioEncontrado.status ==="ativo"){
   console.log("Agredecemos a preferencia...")
   console.log("")
   console.log("")
+
+
+  // Limite 3 livros emprestados
+   if (UsuarioEncontrado.livrosEmprestados.length >= 3) {
+    console.log(`Limite atingido! ${UsuarioEncontrado.nome} já possui 3 livros emprestados.`);
+    console.log("Devolva um livro antes de pegar outro.\n");
+    return inicio();
+  }
   
   
   let UpdateUsuario  = {...UsuarioEncontrado,livrosEmprestados: [LivrosDisponivel[numero]]}
