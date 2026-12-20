@@ -1,0 +1,26 @@
+Exercício 1: Simulador de Saque Bancário
+Crie um arquivo saque.js e implemente o fluxo abaixo usando Promise, async/await e try/catch.
+
+O que você deve construir
+
+1. Função sacarDinheiro(valor) (retorna uma Promise):
+	• Deve simular o tempo de processamento do banco esperando 1,5 segundo (setTimeout).
+	• Considere um saldo inicial fixo: const saldo = 500.
+	• Regras de validação:
+		• Se valor <= 0: rejeite com new Error('Valor inválido para saque.').
+		• Se valor > saldo: rejeite com new Error('Saldo insuficiente.').
+		• Caso contrário: resolva com a string 'Saque de R$ ' + valor + ' realizado! Saldo restante: R$ ' + (saldo - valor).
+2. Função async function caixaEletronico(valor):
+	• Imprima 'Processando solicitação...' antes de chamar a função.
+	• Use try/catch/finally para chamar await sacarDinheiro(valor).
+	• No try: imprima a mensagem de sucesso.
+	• No catch: imprima 'Erro na operação: ' + error.message.
+	• No finally: imprima 'Operação encerrada.\n'.
+
+Testes obrigatórios
+
+No final do arquivo, chame a função para testar os três cenários (lembre-se de usar await entre as chamadas para os logs não saírem misturados):
+js
+await caixaEletronico(200);  // Deve funcionar
+await caixaEletronico(800);  // Deve cair no catch (Saldo insuficiente)
+await caixaEletronico(-50);  // Deve cair no catch (Valor inválido)

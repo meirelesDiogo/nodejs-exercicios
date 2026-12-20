@@ -196,7 +196,7 @@ let usuarios = [
 
 function inicio() { // Funcao pro Inicio
 console.log("")
-console.log("")
+
   console.log("Bem Vindo Ao Acervo De livros Da Biblioteca");
   console.log("Digite: 1.Ver os livros Por categoria ")
   console.log("2.Emprestimo de livros")
