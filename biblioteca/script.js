@@ -195,12 +195,15 @@ let usuarios = [
 
 
 function inicio() { // Funcao pro Inicio
-
+console.log("")
+console.log("")
   console.log("Bem Vindo Ao Acervo De livros Da Biblioteca");
   console.log("Digite: 1.Ver os livros Por categoria ")
   console.log("2.Emprestimo de livros")
   console.log("3.Cadastro De Usuario")
   console.log("4.Doação de Livros pra biblioteca")
+  console.log("5.Devolver Livros")
+  console.log("6.Sair")
   let opcao = Number(prompt("=>"))
 
     if(opcao ===1){
@@ -217,9 +220,14 @@ function inicio() { // Funcao pro Inicio
     else if(opcao===4){
       doacao()
     }
+    else if(opcao===5){
+      DevolverLivro()
+    }
+    else if(opcao===6){
+
+    }
     else {
       console.log("Opção digitada não encontrada ")
-      inicio()
     }
 
 }
@@ -306,11 +314,13 @@ if(UsuarioEncontrado.status ==="ativo"){
   console.log("")
   console.log("")
   
+  
   let UpdateUsuario  = {...UsuarioEncontrado,livrosEmprestados: [LivrosDisponivel[numero]]}
 
   usuarios = usuarios.filter((user) => user !== UsuarioEncontrado);      //atualiza o array cm todos menos o do usuario 
 
   usuarios.push(UpdateUsuario)
+  return inicio()
   
 }
 
@@ -365,4 +375,63 @@ console.log("")
   return inicio()
 
 }
+
+function DevolverLivro(){ // funcao pra devolver livros emprestados
+
+ let nomeUser = prompt("Digite Seu nome: ")
+ let users = usuarios.find((nomes)=> nomes.nome.toLowerCase()=== nomeUser)
+
+
+ if(!users){
+  console.clear()
+  console.log("Nome de Usuario não Encontrado")
+  console.log("")
+  return inicio()
+ }
+
+  console.log("Boas vindas ",users.nome)
+
+  if(!users.livrosEmprestados.lenght){    // verifica se tem livro pra devolver
+
+      console.log("Você não possui livros emprestados no momento.");
+
+    return inicio();
+    
+  }
+ 
+
+  console.log("Seus Livros Emprestados")
+
+  for(let i =0;i<users.livrosEmprestados.length;i++){
+    console.log(i+1, "=> ", users.livrosEmprestados[i])
+  }
+  console.log("")
+
+  let codigo = Number(prompt("Digite o Codigo do Livro que quer devolver: "))
+  let opcao = codigo -1
+
+  if(opcao >3){
+    console.log("opcao invalida")
+    return inicio()
+  }
+
+
+ let tituloDevolvido = users.livrosEmprestados.splice(opcao, 1)[0];
+let livroNoAcervo = livros.find((livro) => livro.titulo === tituloDevolvido);
+
+  if (livroNoAcervo) {
+    livroNoAcervo.copias += 1;
+  }
+
+  console.log(`O livro "${tituloDevolvido}" foi devolvido com sucesso!\n`);
+
+console.log(tituloDevolvido)
+
+  return inicio();
+  
+  
+
+}
+
+
 inicio() // vai chamar a opcao de inicio
